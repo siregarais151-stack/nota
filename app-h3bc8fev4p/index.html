@@ -61,7 +61,7 @@ html:not(.locked) #gate{display:none}
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fredoka:wght@400;500;600;700&family=Instrument+Sans:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fredoka:wght@400;500;600;700&family=Instrument+Sans:wght@500;600;700&family=Inter+Tight:wght@500;700;800;900&display=swap">
 <style>
 /* Layout: form on the left, live A4 receipt-on-backdrop preview on the right (sticky); stacks on phones. */
 :root{
@@ -263,6 +263,146 @@ textarea.field{resize:vertical;min-height:64px}
 .stamp b{display:block;font-family:var(--f-title);font-weight:700;font-size:36px;letter-spacing:.16em;line-height:1;padding-left:.16em}
 .stamp span{display:block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
 
+/* ---------- template picker + segmented controls (app UI) ---------- */
+.tpls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tpl{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--ink);min-width:0}
+.tpl .mini{display:block;aspect-ratio:3/4;border-radius:10px;position:relative;overflow:hidden;box-shadow:0 0 0 1.5px var(--line)}
+.tpl[aria-pressed="true"] .mini{box-shadow:0 0 0 2.5px var(--ink)}
+.tpl:focus-visible{outline:none}.tpl:focus-visible .mini{outline:2.5px solid var(--accent);outline-offset:3px}
+.tpl b{display:block;font-family:var(--f-brand);font-size:13px;font-weight:600;margin-top:6px}
+.tpl small{display:block;font-size:11px;color:var(--muted);line-height:1.25}
+.mini i{position:absolute;display:block}
+@media (max-width:420px){.tpls{gap:8px}.tpl small{display:none}}
+.seglab{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.seg{display:flex;background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--muted);border-radius:9px;padding:8px 6px;cursor:pointer;min-width:0}
+.seg button[aria-checked="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 1px var(--line)}
+.seg button:focus-visible{outline:2.5px solid var(--accent);outline-offset:1px}
+.st.dp{background:#E4E9FB;color:#2B3F8F}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .st.dp{background:#232C4D;color:#AFC0FF} }
+
+/* style bar above the preview: compact template + color pickers */
+.stylebar{margin-bottom:14px;padding:14px 16px}
+.stylebar h2{margin:0}
+.sb-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.stylebar .tpls{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stylebar .tpl{display:flex;gap:8px;align-items:center}
+.stylebar .tpl .mini{width:44px;flex:none;border-radius:7px}
+.stylebar .tpl b{margin-top:0;font-size:13px}
+.stylebar .tpl small{font-size:10.5px}
+.stylebar .swatches{display:flex;flex-wrap:wrap;gap:7px}
+.stylebar .sw{width:30px;height:30px;border-width:2px}
+.stylebar .custom{margin-top:10px}
+@media (max-width:560px){.stylebar .tpls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---------- shared bits for the new layouts ---------- */
+.sheet.t-retro,.sheet.t-studio,.sheet.t-pop{display:block;padding:0;background:var(--pg)}
+.tp{width:794px;min-height:1123px;position:relative;display:flex;flex-direction:column;color:var(--tx)}
+.tp .grow{flex:1;min-height:24px}
+.tp .pre{white-space:pre-line}
+
+/* RETRO: two-color typewriter sheet */
+.t-retro .tp{padding:70px 76px 40px;font-family:var(--f-mono);font-size:12px;line-height:1.45}
+.r-head{border:2px solid var(--tx)}
+.r-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:2px solid var(--tx);height:54px}
+.r-dots{display:flex;gap:8px}.r-dots i{width:12px;height:12px;border-radius:50%;background:var(--tx);display:block}
+.r-mark{width:38px;height:38px;border-radius:50%;border:2px solid var(--tx);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;overflow:hidden;letter-spacing:-.02em}
+.r-mark img{width:100%;height:100%;object-fit:cover}
+.r-title{padding:12px 14px 10px;font-weight:700;font-size:24px;letter-spacing:.01em;text-transform:uppercase;line-height:1.15}
+.r-parties{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px}
+.r-lab{font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-bottom:6px;text-transform:lowercase}
+.r-v{font-weight:700;font-size:14px}
+.r-sub{color:var(--tm)}
+.r-table{margin-top:40px}
+.r-tr{display:grid;grid-template-columns:52px 1fr 138px 146px;gap:10px;align-items:start;padding:10px 14px}
+.r-tr>div:nth-child(1){text-align:center}.r-tr>div:nth-child(3),.r-tr>div:nth-child(4){text-align:right}
+.r-th{border:2px solid var(--tx);padding:8px 14px;font-weight:700;text-transform:lowercase;align-items:center}
+.r-tr b{font-weight:700;display:block}.r-tr small{display:block;color:var(--tm);font-size:11px;white-space:pre-line}
+.r-tr .was{display:block;text-decoration:line-through;color:var(--tm);font-size:10.5px}
+.r-bottom{display:grid;grid-template-columns:1fr 290px;gap:30px;align-items:end}
+.r-sum{position:relative}
+.r-ln{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.r-ln.b{font-weight:700}
+.r-grand{display:flex;justify-content:space-between;gap:10px;border:2px solid var(--tx);padding:8px 12px;margin-top:8px;font-weight:700;font-size:15px}
+.r-words{font-size:10.5px;color:var(--tm);text-align:right;margin-top:5px}
+.r-thx{text-align:right;margin-top:34px;font-weight:700}
+.r-thx span{display:block;font-weight:400;color:var(--tm)}
+.r-foot{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:20px;margin-top:34px;padding-top:12px;border-top:2px solid var(--tx);font-size:10.5px}
+.r-foot>div:nth-child(2){text-align:center}.r-foot>div:nth-child(3){text-align:right}
+.r-foot span{display:block;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.r-stamp{position:absolute;right:20px;top:-92px;transform:rotate(-9deg);border:3px double var(--st);color:var(--st);padding:6px 16px 5px;text-align:center;font-weight:700;opacity:.9}
+.r-stamp b{display:block;font-size:30px;letter-spacing:.2em;padding-left:.2em;line-height:1}
+.r-stamp span{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+
+/* STUDIO: big grotesk, grid, black on color */
+.t-studio .tp{padding:56px 60px 34px;font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-size:11.5px;line-height:1.35;font-weight:500}
+.s-brand{font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.92;white-space:nowrap}
+.s-row3{display:grid;grid-template-columns:1fr 1fr auto;gap:20px;margin-top:40px;align-items:end;font-weight:700}
+.s-inv{font-weight:900;font-size:34px;letter-spacing:-.03em;line-height:.9;text-transform:uppercase}
+.s-mut{color:var(--tm);font-weight:500}
+.s-items{margin-top:16px;border-top:1.5px solid var(--tx)}
+.s-it{display:grid;grid-template-columns:1fr 50px 120px 130px;gap:10px;padding:12px 0;border-bottom:1px solid var(--tl)}
+.s-it .r{text-align:right;font-variant-numeric:tabular-nums}
+.s-it b{font-weight:800;font-size:13px}
+.s-it small{display:block;color:var(--tm);white-space:pre-line;font-size:11px;padding-left:16px;margin-top:2px}
+.s-it .was{display:block;text-decoration:line-through;color:var(--tm);font-weight:500}
+.s-th{font-weight:800;text-transform:uppercase;font-size:9.5px;letter-spacing:.06em;padding:8px 0;border-bottom:1.5px solid var(--tx)}
+.s-sum{margin:22px 0 0 auto;width:330px;position:relative;font-weight:800;text-transform:uppercase;font-size:10.5px}
+.s-ln{display:flex;justify-content:space-between;gap:10px;padding:2px 0;font-variant-numeric:tabular-nums}
+.s-ln.m{color:var(--tm)}
+.s-grand{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;padding-top:8px;border-top:1.5px solid var(--tx)}
+.s-grand span{font-size:11px}.s-grand b{font-size:26px;font-weight:900;letter-spacing:-.03em;text-transform:none}
+.s-words{text-transform:none;font-weight:500;color:var(--tm);text-align:right;margin-top:3px}
+.s-pay{border-top:1.5px solid var(--tx);padding-top:14px;display:grid;grid-template-columns:1.25fr 1fr 1fr 1.3fr;gap:16px;align-items:start}
+.s-payh{font-weight:900;font-size:22px;letter-spacing:-.035em;line-height:.95;text-transform:uppercase}
+.s-pay .k{font-weight:800;text-transform:uppercase;font-size:9.5px;letter-spacing:.05em;margin-bottom:3px}
+.s-acc{font-weight:900;font-size:16px;letter-spacing:.01em}
+.s-foot{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px;padding-top:9px;border-top:1.5px solid var(--tx);font-weight:800;text-transform:uppercase;font-size:9px;letter-spacing:.04em}
+.s-stamp{position:absolute;left:-250px;top:4px;transform:rotate(-6deg);background:var(--tx);color:var(--pg);padding:10px 18px 9px;text-align:left}
+.s-stamp b{display:block;font-weight:900;font-size:34px;letter-spacing:-.03em;line-height:.9}
+.s-stamp span{display:block;font-size:9px;letter-spacing:.08em;margin-top:4px}
+
+/* POP: deep color page, chunky blocks, geometric stickers */
+.t-pop .tp{padding:60px 64px 34px;font-family:var(--f-body);font-size:12px;line-height:1.4;color:#fff}
+.o-photo{position:absolute;left:69px;top:63px;width:120px;height:120px;border-radius:50%;overflow:hidden;border:3px solid #111114;background:#fff}
+.o-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.o-head{display:grid;grid-template-columns:1fr auto;gap:20px;min-height:180px}
+.o-inv{font-family:"Inter Tight",Arial,sans-serif;font-weight:900;font-size:76px;letter-spacing:-.04em;line-height:.85;text-align:right}
+.o-meta{text-align:right;font-weight:600;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-top:12px;line-height:1.55}
+.o-meta b{font-weight:700}
+.o-from{font-family:"Inter Tight",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em;margin-top:6px}
+.o-from span{display:block;font-family:var(--f-body);font-weight:500;font-size:12px;letter-spacing:0;opacity:.8}
+.o-table{margin-top:26px;position:relative}
+.o-th{display:grid;grid-template-columns:1fr 54px 140px;gap:12px;background:var(--oh);color:var(--oht);padding:12px 22px;font-family:"Inter Tight",Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.2deg);position:relative;z-index:2;margin:0 -8px}
+.o-body{background:var(--ob);color:var(--obt);padding:22px 22px 18px;margin-top:-6px}
+.o-tr{display:grid;grid-template-columns:1fr 54px 140px;gap:12px;padding:8px 0}
+.o-tr+.o-tr{border-top:1.5px dashed var(--obl)}
+.o-tr b{font-weight:600;font-size:13px}.o-tr small{display:block;font-size:11px;opacity:.75;white-space:pre-line}
+.o-tr .r,.o-th .r{text-align:right;font-variant-numeric:tabular-nums}
+.o-tr .c,.o-th .c{text-align:center}
+.o-tr .was{display:block;text-decoration:line-through;opacity:.6;font-size:10.5px}
+.o-mid{display:grid;grid-template-columns:1fr 310px;gap:26px;margin-top:22px;align-items:start}
+.o-k{font-family:"Inter Tight",Arial,sans-serif;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.o-pay{font-size:12px;line-height:1.5;opacity:.95}
+.o-pay .acc{font-family:"Inter Tight",Arial,sans-serif;font-weight:800;font-size:18px;letter-spacing:.01em}
+.o-tot{background:#fff;color:#16161A;padding:16px 20px 14px;transform:rotate(1.4deg);box-shadow:6px 6px 0 rgba(0,0,0,.22)}
+.o-ln{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em;padding:1.5px 0;font-variant-numeric:tabular-nums}
+.o-ln.m{opacity:.6}
+.o-grand{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;padding-top:7px;border-top:2px solid #16161A}
+.o-grand span{font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.o-grand b{font-family:"Inter Tight",Arial,sans-serif;font-weight:900;font-size:25px;letter-spacing:-.03em}
+.o-words{font-size:10px;opacity:.65;text-align:right;margin-top:2px}
+.o-bottom{display:grid;grid-template-columns:1fr 170px;gap:20px;align-items:end}
+.o-notes{font-size:11.5px;opacity:.9;max-width:380px}
+.o-sign{font-family:"Inter Tight",Arial,sans-serif;font-weight:800;font-size:16px;margin-top:10px}
+.o-badge{position:relative;width:160px;height:160px;transform:rotate(-8deg)}
+.o-badge svg{position:absolute;left:0;top:0}
+.o-badge div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--bdt)}
+.o-badge b{font-family:"Inter Tight",Arial,sans-serif;font-weight:900;font-size:27px;letter-spacing:-.02em;line-height:.95}
+.o-badge span{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.o-foot{display:flex;justify-content:space-between;gap:14px;margin-top:22px;padding-top:10px;border-top:1.5px solid rgba(255,255,255,.35);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;opacity:.85}
+
+.r-ln>span:last-child,.s-ln>span:last-child,.o-ln>span:last-child,.sum .ln>span:last-child{white-space:nowrap}
+.r-bottom{grid-template-columns:1fr 320px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -292,15 +432,8 @@ textarea.field{resize:vertical;min-height:64px}
         <button type="button" id="btnClear">Kosongkan semua</button>
       </div>
 
-      <section class="card">
-        <h2>Warna</h2>
-        <div class="swatches" id="swatches"></div>
-        <div class="swname" id="swName"></div>
-        <label class="custom"><input type="color" id="customColor" value="#1E4F8F"> Atau pilih warna sendiri</label>
-      </section>
-
-      <section class="card">
-        <h2>Font judul</h2>
+      <section class="card" id="fontCard">
+        <h2>Font judul <i>template Binder</i></h2>
         <div class="stack">
           <label class="l">Unggah file Soft Edge (.ttf, .otf, .woff)<input class="field" id="f_font" type="file" accept=".ttf,.otf,.woff,.woff2"></label>
           <span class="hint" id="fontHint"></span>
@@ -309,10 +442,36 @@ textarea.field{resize:vertical;min-height:64px}
       </section>
 
       <section class="card">
-        <h2>Status pembayaran</h2>
+        <h2>Pembayaran: DP atau lunas</h2>
         <div class="stack">
-          <label class="toggle"><input type="checkbox" id="s_paid" data-k="paid">Pasang cap LUNAS</label>
-          <label class="l">Tanggal dibayar<input class="field" id="s_paidDate" data-k="paidDate" type="date"></label>
+          <div>
+            <div class="seglab">Cara bayar</div>
+            <div class="seg" id="segMode" role="radiogroup" aria-label="Cara bayar">
+              <button type="button" role="radio" data-mode="full">Bayar penuh</button>
+              <button type="button" role="radio" data-mode="dp">Pakai DP</button>
+            </div>
+          </div>
+          <div class="stack" id="dpBox">
+            <div class="row">
+              <label class="l">Besar DP<input class="field" id="s_dpValue" inputmode="numeric"></label>
+              <label class="l">Satuan<select class="field" id="s_dpType"><option value="%">Persen (%)</option><option value="rp">Rupiah (Rp)</option></select></label>
+            </div>
+            <div class="chips" style="margin:0"><button type="button" class="chip" data-dp="30">DP 30%</button><button type="button" class="chip" data-dp="50">DP 50%</button><button type="button" class="chip" data-dp="70">DP 70%</button></div>
+            <span class="hint" id="dpHint"></span>
+          </div>
+          <div>
+            <div class="seglab">Status</div>
+            <div class="seg" id="segStatus" role="radiogroup" aria-label="Status pembayaran">
+              <button type="button" role="radio" data-st="unpaid">Belum dibayar</button>
+              <button type="button" role="radio" data-st="dp" id="stDp">DP sudah masuk</button>
+              <button type="button" role="radio" data-st="paid">Lunas</button>
+            </div>
+          </div>
+          <div class="row">
+            <label class="l" id="dpDateL">Tanggal DP masuk<input class="field" id="s_dpDate" data-k="dpDate" type="date"></label>
+            <label class="l" id="paidDateL">Tanggal lunas<input class="field" id="s_paidDate" data-k="paidDate" type="date"></label>
+          </div>
+          <span class="hint" id="stHint"></span>
         </div>
       </section>
 
@@ -328,7 +487,7 @@ textarea.field{resize:vertical;min-height:64px}
             <label class="l">WhatsApp<input class="field" id="c_phone" data-k="creator.phone"></label>
           </div>
           <label class="l">Alamat / kota<input class="field" id="c_addr" data-k="creator.address"></label>
-          <label class="l">Logo atau foto (opsional)<input class="field" id="c_logo" type="file" accept="image/*"></label>
+          <label class="l">Logo atau foto (opsional, tampil di template Binder &amp; Pop)<input class="field" id="c_logo" type="file" accept="image/*"></label>
           <span class="hint" id="logoHint"></span>
         </div>
       </section>
@@ -396,6 +555,13 @@ textarea.field{resize:vertical;min-height:64px}
     </form>
 
     <div class="previewcol">
+      <section class="card stylebar" aria-label="Tampilan invoice">
+        <div class="sb-row"><h2>Template</h2><span class="hint" id="tplName"></span></div>
+        <div class="tpls" id="tpls"></div>
+        <div class="sb-row" style="margin-top:14px"><h2>Warna</h2><span class="hint" id="swName"></span></div>
+        <div class="swatches" id="swatches"></div>
+        <label class="custom"><input type="color" id="customColor" value="#1E4F8F"> Atau pilih warna sendiri</label>
+      </section>
       <div class="previewhead"><div class="ph-title"><b>Pratinjau</b><span class="hint">Ukuran A4, persis seperti PDF-nya</span></div><button class="btn primary sm pdfbtn" id="btnPdfTop" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span class="pdflabel">Download PDF</span></button></div>
       <div class="scaler" id="scaler"><div class="sheet" id="sheet"></div></div>
       <button class="btn primary pdfbtn pdfbig" id="btnPdfBottom" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span class="pdflabel">Download PDF</span></button>
@@ -422,7 +588,20 @@ const THEMES = [
   {id:'cocoa',    name:'Cocoa',       ink:'#583826', bd:'#DCC6B2', pp:'#FFFBF4', pop:'#E7A0B0', stamp:'#C0392B'},
   {id:'denim',    name:'Denim',       ink:'#22326A', bd:'#B4BEE0', pp:'#FFFCF6', pop:'#F6C344', stamp:'#D6455D'},
   {id:'sage',     name:'Sage',        ink:'#3F5240', bd:'#CFD8C4', pp:'#FFFDF6', pop:'#E9A07A', stamp:'#B5443B'},
-  {id:'mono',     name:'Monokrom',    ink:'#26262B', bd:'#DADADF', pp:'#FFFFFF', pop:'#B8B8C0', stamp:'#D6455D'}
+  {id:'mono',     name:'Monokrom',    ink:'#26262B', bd:'#DADADF', pp:'#FFFFFF', pop:'#B8B8C0', stamp:'#D6455D'},
+  {id:'lime',     name:'Lime',        ink:'#1F3A12', bd:'#D7F26E', pp:'#FFFFF5', pop:'#FF7A45', stamp:'#1F3A12'},
+  {id:'navy',     name:'Navy',        ink:'#14213D', bd:'#A9B8D0', pp:'#FDFCF8', pop:'#FCA311', stamp:'#C0392B'},
+  {id:'olive',    name:'Olive',       ink:'#3B4020', bd:'#CFD2A8', pp:'#FFFDF5', pop:'#E07A3F', stamp:'#B5443B'},
+  {id:'rust',     name:'Rust',        ink:'#7A2E12', bd:'#E8B48F', pp:'#FFFBF5', pop:'#2F5D8A', stamp:'#2F5D8A'},
+  {id:'slate',    name:'Slate',       ink:'#263238', bd:'#B0BEC5', pp:'#FFFFFF', pop:'#FFC145', stamp:'#C0392B'},
+  {id:'sand',     name:'Sand',        ink:'#3E3428', bd:'#E4D7C0', pp:'#FFFDF8', pop:'#4F7C6A', stamp:'#B5443B'}
+];
+/* invoice layouts */
+const TPLS = [
+  {id:'binder', name:'Binder', d:'struk di jurnal'},
+  {id:'retro',  name:'Retro',  d:'mono, tipis, rapi'},
+  {id:'studio', name:'Studio', d:'tegas, huruf besar'},
+  {id:'pop',    name:'Pop',    d:'warna blok, berani'}
 ];
 const QUICK = [
   {desc:'Instagram Reels', note:'1 video, maks. 60 detik', price:2500000},
@@ -443,8 +622,8 @@ const makeNo = seq => { const d=new Date(); return 'INV/'+d.getFullYear()+'/'+ro
 function newId(){ return 'inv_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function sample(){
   return {
-    id:newId(), sample:true, theme:'sky', custom:'#1E4F8F', seq:7,
-    paid:true, paidDate:today,
+    id:newId(), sample:true, theme:'sky', custom:'#1E4F8F', seq:7, tpl:'binder',
+    paid:false, paidDate:today, payMode:'dp', dpType:'%', dpValue:50, dpPaid:true, dpDate:today,
     creator:{name:'Nadia Putri', handle:'@nadiaputri.daily', email:'halo@nadiaputri.id', phone:'0812-3456-7890', address:'Bandung, Jawa Barat', logo:''},
     client:{brand:'Kopi Senja Co.', pic:'Mbak Rara (Marketing)', email:'collab@kopisenja.co', address:'Jl. Braga No. 12, Bandung'},
     inv:{no:makeNo(7), campaign:'Ramadan Glow Up', issued:today, due:addDays(today,14)},
@@ -462,8 +641,8 @@ function sample(){
 function blank(prev){
   const s = sample();
   return {
-    id:newId(), sample:false, theme:prev?prev.theme:'sky', custom:prev?prev.custom:'#1E4F8F', seq:prev?prev.seq:1,
-    paid:false, paidDate:today,
+    id:newId(), sample:false, theme:prev?prev.theme:'sky', custom:prev?prev.custom:'#1E4F8F', seq:prev?prev.seq:1, tpl:prev&&prev.tpl||'binder',
+    paid:false, paidDate:today, payMode:prev&&prev.payMode||'full', dpType:prev&&prev.dpType||'%', dpValue:prev&&prev.dpValue!=null?prev.dpValue:50, dpPaid:false, dpDate:today,
     creator:prev?prev.creator:{name:'',handle:'',email:'',phone:'',address:'',logo:''},
     client:{brand:'',pic:'',email:'',address:''},
     inv:{no:makeNo(prev?prev.seq:1), campaign:'', issued:today, due:addDays(today,14)},
@@ -489,6 +668,16 @@ if(!state){ // carry over a draft from the first version, if any
 if(!state || !state.items) state = sample();
 if(!THEMES.some(t=>t.id===state.theme) && state.theme!=='custom') state.theme = 'sky';
 if(!state.id) state.id = newId();
+/* fields added later: templates + DP */
+function upgrade(s){
+  if(!TPLS.some(t=>t.id===s.tpl)) s.tpl = 'binder';
+  if(s.payMode!=='dp') s.payMode = 'full';
+  if(s.dpType!=='rp') s.dpType = '%';
+  if(s.dpValue==null || isNaN(s.dpValue)) s.dpValue = 50;
+  s.dpPaid = !!s.dpPaid; if(!s.dpDate) s.dpDate = s.paidDate || '';
+  return s;
+}
+upgrade(state);
 
 let saveT;
 function save(){ clearTimeout(saveT); saveT = setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }, 300); }
@@ -544,6 +733,26 @@ function totals(){
   const ppn = state.ppn ? Math.round(base*0.11) : 0;
   const pph = state.pph ? Math.round(base*0.02) : 0;
   return {sub, orig, disc, base, ppn, pph, total: base + ppn - pph};
+}
+/* what the brand pays now, given DP settings and status */
+function payInfo(T){
+  const dpOn = state.payMode==='dp';
+  const pct = Math.max(0, Math.min(100, Number(state.dpValue)||0));
+  const dp = dpOn ? Math.min(T.total, Math.max(0, state.dpType==='rp' ? (Number(state.dpValue)||0) : Math.round(T.total*pct/100))) : 0;
+  const rest = T.total - dp;
+  const status = state.paid ? 'paid' : (dpOn && state.dpPaid) ? 'dp' : 'unpaid';
+  const dpName = 'DP' + (state.dpType==='%' ? ' ' + String(pct).replace('.',',') + '%' : '');
+  const lines = [];
+  let grandLabel = 'Total tagihan', grand = T.total;
+  if(dpOn){
+    lines.push({l:'Total kontrak', v:rp(T.total), b:1});
+    if(status==='unpaid'){ lines.push({l:dpName, v:rp(dp)}); lines.push({l:'Sisa (dibayar nanti)', v:rp(rest), m:1}); grandLabel = 'Bayar '+dpName+' sekarang'; grand = dp; }
+    else if(status==='dp'){ lines.push({l:dpName+' diterima '+fmtShort(state.dpDate), v:'−'+rp(dp)}); grandLabel = 'Sisa pelunasan'; grand = rest; }
+    else { lines.push({l:dpName+' ('+fmtShort(state.dpDate)+')', v:rp(dp), m:1}); lines.push({l:'Pelunasan ('+fmtShort(state.paidDate)+')', v:rp(rest), m:1}); grandLabel = 'Total dibayar'; grand = T.total; }
+  } else if(status==='paid'){ grandLabel = 'Total dibayar'; }
+  const statusText = status==='paid' ? 'Lunas' : status==='dp' ? 'DP diterima' : dpOn ? 'Menunggu DP' : 'Menunggu bayar';
+  const stamp = status==='paid' ? {b:'LUNAS', s:'Dibayar '+fmtShort(state.paidDate)} : status==='dp' ? {b:'DP', s:'Diterima '+fmtShort(state.dpDate)} : null;
+  return {dpOn, dp, rest, pct, status, dpName, lines, grandLabel, grand, statusText, stamp};
 }
 
 /* seeded random so edges and barcode stay the same for the same invoice */
@@ -623,10 +832,12 @@ function renderSheet(){
   const P = palette();
   const mut = mix(P.ink, P.pp, .42);
   const c = state.creator, b = state.client, i = state.inv, p = state.bank;
-  const T = totals();
+  const T = totals(), I = payInfo(T);
   const list = state.items.filter(it=>it.desc||it.price);
 
   [['--bd',P.bd],['--pp',P.pp],['--ink2',P.ink],['--mut',mut],['--stamp',P.stamp]].forEach(([k,v])=>sheet.style.setProperty(k,v));
+  sheet.className = 'sheet t-' + state.tpl;
+  if(state.tpl!=='binder'){ RENDER[state.tpl](P, T, I, list); fit(); return; }
 
   const itemsHtml = list.map((it,idx)=>{
     const was = Number(it.was)||0, pr = Number(it.price)||0;
@@ -638,7 +849,7 @@ function renderSheet(){
     </div>${dots(P.ink)}`;
   }).join('') || `<div class="cols it"><div></div><div class="d">Belum ada deliverable.</div></div>${dots(P.ink)}`;
 
-  const stamp = state.paid ? `<div class="stamp"><div><b>LUNAS</b><span>Dibayar ${esc(fmtShort(state.paidDate))}</span></div></div>` : '';
+  const stamp = I.stamp ? `<div class="stamp"><div><b>${I.stamp.b}</b><span>${esc(I.stamp.s)}</span></div></div>` : '';
   const showOrig = T.orig > T.sub;
 
   sheet.innerHTML = `
@@ -674,15 +885,16 @@ function renderSheet(){
         ${T.disc?`<div class="ln"><span>${esc(state.discountLabel||'Diskon')}:</span><span>−${rp(T.disc)}</span></div>`:''}
         ${state.ppn?`<div class="ln"><span>PPN (11%):</span><span>+${rp(T.ppn)}</span></div>`:''}
         ${state.pph?`<div class="ln"><span>Dipotong PPh 23 (2%):</span><span>−${rp(T.pph)}</span></div>`:''}
-        <div class="grand"><span>Total tagihan:</span><b>${rp(T.total)}</b></div>
-        <div class="words">${esc(terbilang(T.total))}</div>
+        ${I.lines.map(x=>`<div class="ln"${x.b?' style="font-weight:700"':''}><span>${esc(x.l)}:</span><span${x.m?' class="was" style="text-decoration:none"':''}>${x.v}</span></div>`).join('')}
+        <div class="grand"><span>${esc(I.grandLabel)}:</span><b>${rp(I.grand)}</b></div>
+        <div class="words">${esc(terbilang(I.grand))}</div>
       </div>
 
       ${dots(P.ink)}
       <div class="meta">
         <div><span class="lab">Terbit</span>${esc(fmtShort(i.issued))}</div>
         <div><span class="lab">Jatuh tempo</span>${esc(fmtShort(i.due))}</div>
-        <div><span class="lab">Status</span>${state.paid?'Lunas':'Menunggu bayar'}</div>
+        <div><span class="lab">Status</span>${I.statusText}</div>
       </div>
       ${dots(P.ink)}
 
@@ -710,6 +922,154 @@ function renderSheet(){
   fit();
 }
 
+/* ---------- new layouts: retro / studio / pop ---------- */
+const initials = n => (String(n||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('') || 'N').toUpperCase();
+const hasLogo = c => c.logo && c.logo.startsWith('data:image/');
+const lineTot = it => (Number(it.qty)||0)*(Number(it.price)||0);
+const wasTot = it => { const w = Number(it.was)||0; return w > (Number(it.price)||0) ? w*(Number(it.qty)||0) : 0; };
+/* summary lines shared by every layout: [label, value, kind] */
+function sumRows(T, I){
+  const r = [];
+  if(T.orig > T.sub) r.push({l:'Harga normal', v:rp(T.orig), m:1, s:1});
+  r.push({l:'Subtotal', v:rp(T.sub)});
+  if(T.disc) r.push({l:state.discountLabel||'Diskon', v:'−'+rp(T.disc)});
+  if(state.ppn) r.push({l:'PPN 11%', v:'+'+rp(T.ppn)});
+  if(state.pph) r.push({l:'PPh 23 (2%)', v:'−'+rp(T.pph)});
+  return r.concat(I.lines);
+}
+function pageColors(P){
+  if(state.tpl==='retro'){ const pg = mix(P.bd,'#ffffff',.3); return {pg, tx:P.ink, tm:mix(P.ink,pg,.4), st:P.stamp}; }
+  if(state.tpl==='studio'){ const pg = P.bd; return {pg, tx:'#111111', tm:mix('#111111',pg,.45), tl:mix('#111111',pg,.72)}; }
+  if(state.tpl==='pop'){
+    const pg = lum(P.ink) > .1 ? mix(P.ink,'#000000',.3) : P.ink;
+    return {pg, oh:P.pop, oht:lum(P.pop)>.32?'#16161A':'#FFFFFF', ob:mix(P.bd,'#ffffff',.4), obt:mix(P.ink,'#000000',.35), obl:rgba(P.ink,.25), bdg:P.bd, bdt:mix(P.ink,'#000000',.2)};
+  }
+  return {pg:P.bd};
+}
+/* decorations as <img> SVGs: the PDF renderer clips absolutely placed inline SVGs */
+function decoImg(style, w, h, vb, inner){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}">${inner}</svg>`;
+  return `<img class="deco" alt="" aria-hidden="true" width="${w}" height="${h}" style="${style};max-width:none" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`;
+}
+function pageBg(){ return pageColors(palette()).pg; }
+function applyVars(C){ Object.keys(C).forEach(k=>sheet.style.setProperty('--'+k, C[k])); }
+function polyStar(n, ro, ri, cx, cy, rot){ let pts=[]; for(let k=0;k<n*2;k++){ const r = k%2?ri:ro, a = (rot||-Math.PI/2) + k*Math.PI/n; pts.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); } return pts.join(' '); }
+
+const RENDER = {
+  retro(P, T, I, list){
+    const C = pageColors(P); applyVars(C);
+    const c = state.creator, b = state.client, i = state.inv, p = state.bank;
+    const rows = list.map(it=>`<div class="r-tr"><div>${esc(it.qty||0)}</div><div><b>${esc(it.desc||'Tanpa judul')}</b>${it.note?`<small>${esc(it.note)}</small>`:''}</div><div>${rp(it.price)}</div><div>${wasTot(it)?`<span class="was">${rp(wasTot(it))}</span>`:''}${rp(lineTot(it))}</div></div>`).join('')
+      || `<div class="r-tr"><div></div><div class="r-sub">belum ada deliverable.</div></div>`;
+    sheet.innerHTML = `<div class="tp">
+      <div class="r-head">
+        <div class="r-top"><span class="r-dots"><i></i><i></i><i></i></span><div class="r-mark">${esc(initials(c.name))}</div></div>
+        <div class="r-title">Invoice ${esc(i.no||'-')} — ${esc(fmtShort(i.issued))}</div>
+      </div>
+      <div class="r-parties">
+        <div><div class="r-lab">dari:</div><div class="r-v">${esc(c.name||'Nama Kamu')}</div>${c.handle?`<div>${esc(c.handle)}</div>`:''}${i.campaign?`<div class="r-sub" style="margin-top:8px">campaign: ${esc(i.campaign)}</div>`:''}</div>
+        <div><div class="r-lab">ditagihkan ke:</div><div class="r-v">${esc(b.brand||'Nama brand')}</div><div class="r-sub pre">${esc([b.pic?('u.p. '+b.pic):'', b.email, b.address].filter(Boolean).join('\n'))}</div></div>
+      </div>
+      <div class="r-table"><div class="r-tr r-th"><div>qty</div><div>deskripsi</div><div>harga</div><div>total</div></div>${rows}</div>
+      <div class="grow"></div>
+      <div class="r-bottom">
+        <div>
+          <div class="r-lab">metode pembayaran:</div>
+          <div class="r-v">${esc(p.bank||'Nama bank')} ${esc(p.number||'')}</div>
+          <div class="pre">${esc((p.holder?'a.n. '+p.holder:'') + (p.extra?'\n'+p.extra:''))}</div>
+          ${state.notes?`<div class="r-lab" style="margin-top:16px">catatan:</div><div class="r-sub pre">${esc(state.notes)}</div>`:''}
+        </div>
+        <div class="r-sum">
+          ${I.stamp?`<div class="r-stamp"><b>${I.stamp.b}</b><span>${esc(I.stamp.s)}</span></div>`:''}
+          ${sumRows(T,I).map(x=>`<div class="r-ln${x.b?' b':''}"${x.m?' style="color:var(--tm)"':''}><span>${esc(x.l.toLowerCase())}</span><span${x.s?' style="text-decoration:line-through"':''}>${x.v}</span></div>`).join('')}
+          <div class="r-grand"><span>${esc(I.grandLabel.toLowerCase())}</span><span>${rp(I.grand)}</span></div>
+          <div class="r-words">${esc(terbilang(I.grand))}</div>
+        </div>
+      </div>
+      <div class="r-thx">terima kasih!${state.sign?`<span>${esc(state.sign)}</span>`:''}</div>
+      <div class="r-foot">
+        <div><span>alamat:</span>${esc(c.address||'-')}</div>
+        <div><span>jatuh tempo:</span>${esc(fmtShort(i.due))} · ${esc(I.statusText.toLowerCase())}</div>
+        <div><span>kontak:</span>${esc(c.phone||'')}${c.phone&&c.email?'<br>':''}${esc(c.email||'')}</div>
+      </div>
+    </div>`;
+  },
+
+  studio(P, T, I, list){
+    const C = pageColors(P); applyVars(C);
+    const c = state.creator, b = state.client, i = state.inv, p = state.bank;
+    const name = '[' + (c.name||'Nama Kamu') + ']';
+    const fs = Math.max(30, Math.min(84, Math.floor(674 / (name.length * 0.63))));
+    const rows = list.map(it=>`<div class="s-it"><div><b>${esc(it.desc||'Tanpa judul')}</b>${it.note?`<small>${esc(it.note)}</small>`:''}</div><div class="r">${esc(it.qty||0)}</div><div class="r">${rp(it.price)}</div><div class="r">${wasTot(it)?`<span class="was">${rp(wasTot(it))}</span>`:''}<b>${rp(lineTot(it))}</b></div></div>`).join('')
+      || `<div class="s-it"><div class="s-mut">Belum ada deliverable.</div></div>`;
+    sheet.innerHTML = `<div class="tp">
+      <div class="s-brand" style="font-size:${fs}px">${esc(name)}</div>
+      <div class="s-row3">
+        <div>[${esc(fmtDate(i.issued))}]<br>[${esc(b.brand||'Nama brand')}]${b.pic?`<br><span class="s-mut">u.p. ${esc(b.pic)}</span>`:''}</div>
+        <div>[#${esc(i.no||'-')}]<br>[${esc(i.campaign||'Campaign')}]${c.handle?`<br><span class="s-mut">${esc(c.handle)}</span>`:''}</div>
+        <div class="s-inv">Invoice</div>
+      </div>
+      <div class="s-items"><div class="s-it s-th"><div>Deliverable</div><div class="r">Qty</div><div class="r">Harga</div><div class="r">Total</div></div>${rows}</div>
+      <div class="s-sum">
+        ${I.stamp?`<div class="s-stamp"><b>${I.stamp.b} ✓</b><span>${esc(I.stamp.s.toUpperCase())}</span></div>`:''}
+        ${sumRows(T,I).map(x=>`<div class="s-ln${x.m?' m':''}"><span>${esc(x.l)}:</span><span${x.s?' style="text-decoration:line-through"':''}>${x.v}</span></div>`).join('')}
+        <div class="s-grand"><span>${esc(I.grandLabel)}</span><b>${rp(I.grand)}</b></div>
+        <div class="s-words">${esc(terbilang(I.grand))}</div>
+      </div>
+      <div class="grow"></div>
+      <div class="s-pay">
+        <div class="s-payh">Pembayaran</div>
+        <div><div class="k">[Transfer ke]</div>${esc(p.bank||'Nama bank')}<div class="s-acc">${esc(p.number||'—')}</div><div class="pre">${esc((p.holder?'a.n. '+p.holder:'') + (p.extra?'\n'+p.extra:''))}</div></div>
+        <div><div class="k">[No. invoice]</div>${esc(i.no||'-')}<div class="k" style="margin-top:8px">[Jatuh tempo]</div>${esc(fmtDate(i.due))}<div class="k" style="margin-top:8px">[Status]</div>${esc(I.statusText)}</div>
+        <div><div class="k">[Catatan]</div><div class="pre">${esc(state.notes||'-')}</div>${state.sign?`<div style="margin-top:8px;font-weight:800">${esc(state.sign)}</div>`:''}</div>
+      </div>
+      <div class="s-foot"><div>[${esc(c.name||'Nama Kamu')}]</div><div>[${esc(c.address||'-')}]</div><div>[${esc(c.phone||'-')}]</div><div>[${esc(c.email||c.handle||'-')}]</div></div>
+    </div>`;
+  },
+
+  pop(P, T, I, list){
+    const C = pageColors(P); applyVars(C);
+    const c = state.creator, b = state.client, i = state.inv, p = state.bank;
+    const rows = list.map(it=>`<div class="o-tr"><div><b>${esc(it.desc||'Tanpa judul')}</b>${it.note?`<small>${esc(it.note)}</small>`:''}</div><div class="c">${esc(it.qty||0)}</div><div class="r">${wasTot(it)?`<span class="was">${rp(wasTot(it))}</span>`:''}<b>${rp(lineTot(it))}</b></div></div>`).join('')
+      || `<div class="o-tr"><div>Belum ada deliverable.</div></div>`;
+    const badge = I.stamp ? {b:I.stamp.b==='DP'?'DP ✓':I.stamp.b, s:I.stamp.s} : {b:'BAYAR', s:'sebelum '+fmtShort(i.due)};
+    const SP = 'M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z';
+    sheet.innerHTML = `${decoImg('left:44px;top:38px',170,170,'0 0 170 170',`<polygon points="${polyStar(12,82,60,85,85)}" fill="${C.oh}"/>`)}
+      ${hasLogo(c)?`<div class="o-photo"><img src="${esc(c.logo)}" alt=""></div>`:''}
+      ${decoImg(hasLogo(c)?'left:182px;top:132px':'left:150px;top:112px',112,112,'0 0 112 112',`<polygon points="${polyStar(8,54,22,56,56,0.2)}" fill="#111114"/>`)}
+      ${decoImg('left:236px;top:58px',34,34,'-1 -1 26 26',`<path d="${SP}" fill="#FFFFFF"/>`)}${decoImg('left:60px;top:196px',22,22,'-1 -1 26 26',`<path d="${SP}" fill="#FFFFFF"/>`)}${decoImg('left:664px;top:384px',30,30,'-1 -1 26 26',`<path d="${SP}" fill="#FFFFFF"/>`)}
+      <div class="tp">
+      <div class="o-head">
+        <div></div>
+        <div>
+          <div class="o-inv">INVOICE</div>
+          <div class="o-meta">Invoice <b>#${esc(i.no||'-')}</b> · Tanggal <b>${esc(fmtShort(i.issued))}</b><br>Ditagihkan ke: <b>${esc(b.brand||'Nama brand')}</b>${b.pic?`<br>u.p. ${esc(b.pic)}`:''}${i.campaign?`<br>Campaign: ${esc(i.campaign)}`:''}</div>
+        </div>
+      </div>
+      <div class="o-from">${esc(c.name||'Nama Kamu')}${c.handle?`<span>${esc(c.handle)}</span>`:''}</div>
+      <div class="o-table">
+        <div class="o-th"><div>Deliverable</div><div class="c">Qty</div><div class="r">Subtotal</div></div>
+        <div class="o-body">${rows}</div>
+      </div>
+      <div class="o-mid">
+        <div class="o-pay"><div class="o-k">Metode pembayaran</div>${esc(p.bank||'Nama bank')}<div class="acc">${esc(p.number||'—')}</div><div class="pre">${esc((p.holder?'a.n. '+p.holder:'') + (p.extra?'\n'+p.extra:''))}</div>
+          <div class="o-k" style="margin-top:12px">Jatuh tempo</div>${esc(fmtDate(i.due))} · ${esc(I.statusText)}</div>
+        <div class="o-tot">
+          ${sumRows(T,I).map(x=>`<div class="o-ln${x.m?' m':''}"><span>${esc(x.l)}</span><span${x.s?' style="text-decoration:line-through"':''}>${x.v}</span></div>`).join('')}
+          <div class="o-grand"><span>${esc(I.grandLabel)}</span><b>${rp(I.grand)}</b></div>
+          <div class="o-words">${esc(terbilang(I.grand))}</div>
+        </div>
+      </div>
+      <div class="grow"></div>
+      <div class="o-bottom">
+        <div>${state.notes?`<div class="o-k">Catatan</div><div class="o-notes pre">${esc(state.notes)}</div>`:''}${state.sign?`<div class="o-sign">${esc(state.sign)}</div>`:''}</div>
+        <div class="o-badge"><svg width="160" height="160" viewBox="0 0 160 160" aria-hidden="true"><polygon points="${polyStar(18,78,68,80,80)}" fill="${C.bdg}" stroke="#111114" stroke-width="2.5" stroke-linejoin="round"/></svg><div><b>${esc(badge.b)}</b><span>${esc(badge.s)}</span></div></div>
+      </div>
+      <div class="o-foot"><span>${esc(c.name||'')}</span><span>${esc(c.address||'')}</span><span>${esc(c.phone||'')}</span><span>${esc(c.email||'')}</span></div>
+    </div>`;
+  }
+};
+
 /* ---------- scale preview ---------- */
 const scaler = document.getElementById('scaler');
 function fit(){
@@ -732,7 +1092,7 @@ function fillForm(){
   document.getElementById('customColor').value = isHex(state.custom) ? state.custom : '#1E4F8F';
   document.getElementById('sampleNote').hidden = !state.sample;
   logoHint();
-  renderSwatches(); renderItems();
+  renderSwatches(); renderItems(); payUI();
 }
 function logoHint(){ document.getElementById('logoHint').textContent = state.creator.logo ? 'Logo terpasang di atas nama. Pilih file lain untuk mengganti.' : 'Tanpa logo, nama kamu tampil sebagai judul struk.'; }
 form.addEventListener('input', e=>{
@@ -767,7 +1127,7 @@ document.getElementById('c_logo').addEventListener('change', e=>{
   r.readAsDataURL(f);
 });
 
-function changed(){ renderSheet(); save(); scheduleHistory(); }
+function changed(){ renderSheet(); save(); scheduleHistory(); if(state.payMode==='dp') payUI(); }
 
 /* ---------- title font upload (kept in this browser only) ---------- */
 const FONT_KEY = 'tagihan-manis-font';
@@ -813,8 +1173,83 @@ document.getElementById('btnFontReset').addEventListener('click', ()=>{
 function renderSwatches(){
   const box = document.getElementById('swatches');
   box.innerHTML = THEMES.map(t=>`<button type="button" class="sw" id="sw_${t.id}" data-t="${t.id}" aria-pressed="${state.theme===t.id}" title="${t.name}" aria-label="Warna ${t.name}" style="background:linear-gradient(135deg, ${t.bd} 50%, ${t.ink} 50%)"></button>`).join('');
-  document.getElementById('swName').textContent = 'Dipilih: ' + palette().name;
+  document.getElementById('swName').textContent = palette().name;
+  renderTpls();
 }
+/* template tiles: tiny mock of each layout in the current color */
+function renderTpls(){
+  const P = palette(), box = document.getElementById('tpls');
+  const L = (x,y,w,h,bg,extra) => `<i style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;background:${bg};${extra||''}"></i>`;
+  const lines = (x,y,n,c,w) => Array.from({length:n},(_,k)=>L(x,y+k*7,w||(k%2?50:64),2.2,c)).join('');
+  const m = {
+    binder: `background:#232328`, retro:`background:${mix(P.bd,'#ffffff',.3)}`, studio:`background:${P.bd}`, pop:`background:${lum(P.ink)>.1?mix(P.ink,'#000000',.3):P.ink}`
+  };
+  const inner = {
+    binder: L(8,6,84,88,'#F4F4F6','border-radius:3px')+L(26,12,58,76,P.pp)+L(36,18,38,5,P.ink)+lines(32,32,5,mix(P.ink,P.pp,.5))+L(14,40,8,4,'#B9BEC8','border-radius:3px'),
+    retro: L(10,8,80,15,'transparent','border:1.5px solid '+P.ink+';box-sizing:border-box')+L(14,16,50,3,P.ink)+lines(10,32,4,P.ink,40)+L(10,64,80,6,'transparent','border:1.5px solid '+P.ink+';box-sizing:border-box')+lines(54,76,2,P.ink,36),
+    studio: L(10,8,80,10,'#111')+L(10,24,30,3,'#111')+L(64,24,26,6,'#111')+lines(10,36,4,'#111',80)+L(10,80,80,1.5,'#111')+L(10,84,26,5,'#111'),
+    pop: L(8,6,20,15,P.pop,'border-radius:50%')+L(52,8,40,8,'#fff')+L(6,36,88,8,P.pop,'transform:rotate(-3deg)')+L(10,44,80,24,mix(P.bd,'#ffffff',.4))+L(58,72,34,14,'#fff')+L(70,86,18,12,P.bd,'border-radius:50%')
+  };
+  box.innerHTML = TPLS.map(t=>`<button type="button" class="tpl" data-tpl="${t.id}" aria-pressed="${state.tpl===t.id}"><span class="mini" style="${m[t.id]}">${inner[t.id]}</span><b>${t.name}</b><small>${t.d}</small></button>`).join('');
+  document.getElementById('fontCard').hidden = state.tpl!=='binder';
+  document.getElementById('tplName').textContent = (TPLS.find(t=>t.id===state.tpl)||TPLS[0]).name;
+}
+document.getElementById('tpls').addEventListener('click', e=>{
+  const b = e.target.closest('[data-tpl]'); if(!b) return;
+  state.tpl = b.dataset.tpl; renderTpls(); changed();
+});
+
+/* ---------- DP / lunas controls ---------- */
+function payUI(){
+  const dpOn = state.payMode==='dp';
+  document.querySelectorAll('#segMode [data-mode]').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.mode===state.payMode)));
+  const st = state.paid ? 'paid' : (dpOn && state.dpPaid) ? 'dp' : 'unpaid';
+  document.querySelectorAll('#segStatus [data-st]').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.st===st)));
+  document.getElementById('dpBox').hidden = !dpOn;
+  document.getElementById('stDp').hidden = !dpOn;
+  document.getElementById('dpDateL').hidden = !(dpOn && st!=='unpaid');
+  document.getElementById('paidDateL').hidden = st!=='paid';
+  const dv = document.getElementById('s_dpValue');
+  if(document.activeElement!==dv) dv.value = state.dpType==='rp' ? (state.dpValue?nf.format(state.dpValue):'') : String(state.dpValue);
+  document.getElementById('s_dpType').value = state.dpType;
+  const T = totals(), I = payInfo(T);
+  document.getElementById('dpHint').textContent = dpOn ? `${I.dpName} = ${rp(I.dp)} · sisa pelunasan ${rp(I.rest)} (dari total ${rp(T.total)})` : '';
+  document.getElementById('stHint').textContent =
+    st==='paid' ? 'Invoice dapat cap LUNAS.' :
+    st==='dp' ? 'Invoice jadi tagihan pelunasan: DP tercatat sudah diterima, yang ditagih tinggal sisanya.' :
+    dpOn ? 'Invoice menagih DP dulu. Setelah DP masuk, pilih "DP sudah masuk" untuk bikin tagihan pelunasan.' : 'Invoice menagih total penuh.';
+}
+document.getElementById('segMode').addEventListener('click', e=>{
+  const b = e.target.closest('[data-mode]'); if(!b) return;
+  state.payMode = b.dataset.mode; if(state.payMode!=='dp') state.dpPaid = false;
+  payUI(); changed();
+});
+document.getElementById('segStatus').addEventListener('click', e=>{
+  const b = e.target.closest('[data-st]'); if(!b) return;
+  const v = b.dataset.st;
+  state.paid = v==='paid';
+  if(state.payMode==='dp') state.dpPaid = v==='dp' || v==='paid';
+  if(state.paid && !state.paidDate) state.paidDate = today;
+  if(state.dpPaid && !state.dpDate) state.dpDate = today;
+  document.getElementById('s_paidDate').value = state.paidDate; document.getElementById('s_dpDate').value = state.dpDate;
+  payUI(); changed();
+});
+document.getElementById('s_dpValue').addEventListener('input', e=>{
+  state.dpValue = state.dpType==='rp' ? digits(e.target.value) : Math.min(100, parseFloat(String(e.target.value).replace(',','.'))||0);
+  payUI(); changed();
+});
+document.getElementById('s_dpValue').addEventListener('change', ()=>payUI());
+document.getElementById('s_dpType').addEventListener('change', e=>{
+  const T = totals(), I = payInfo(T);
+  if(e.target.value==='rp' && state.dpType!=='rp') state.dpValue = I.dp;
+  else if(e.target.value==='%' && state.dpType!=='%') state.dpValue = T.total ? Math.round(state.dpValue/T.total*100) : 50;
+  state.dpType = e.target.value; payUI(); changed();
+});
+document.getElementById('dpBox').addEventListener('click', e=>{
+  const b = e.target.closest('[data-dp]'); if(!b) return;
+  state.dpType = '%'; state.dpValue = +b.dataset.dp; payUI(); changed();
+});
+document.getElementById('customColor').addEventListener('input', e=>{ state.custom = e.target.value; state.theme = 'custom'; renderSwatches(); changed(); });
 document.getElementById('swatches').addEventListener('click', e=>{
   const b = e.target.closest('[data-t]'); if(!b) return;
   state.theme = b.dataset.t; renderSwatches(); changed();
@@ -900,7 +1335,7 @@ async function buildPdf(o){
   clone.style.transform = 'none'; clone.removeAttribute('id');
   holder.appendChild(clone); document.body.appendChild(holder);
   try{
-    const canvas = await html2canvas(clone, {scale:o.scale||2, backgroundColor:palette().bd, useCORS:true, logging:false, windowWidth:794});
+    const canvas = await html2canvas(clone, {scale:o.scale||2, backgroundColor:pageBg(), useCORS:true, logging:false, windowWidth:794});
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({unit:'mm', format:'a4', orientation:'portrait', compress:true});
     const pageW = 210, pageH = 297;
@@ -911,7 +1346,7 @@ async function buildPdf(o){
       for(let y=0, pg=0; y<canvas.height; y+=pagePx, pg++){
         const h = Math.min(pagePx, canvas.height-y);
         const part = document.createElement('canvas'); part.width = canvas.width; part.height = h;
-        const ctx = part.getContext('2d'); ctx.fillStyle = palette().bd; ctx.fillRect(0,0,part.width,h);
+        const ctx = part.getContext('2d'); ctx.fillStyle = pageBg(); ctx.fillRect(0,0,part.width,h);
         ctx.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
         if(pg) pdf.addPage();
         pdf.addImage(part.toDataURL('image/jpeg',o.q||0.95),'JPEG',0,0,pageW,h*pageW/canvas.width);
@@ -923,7 +1358,7 @@ async function buildPdf(o){
 }
 function fileName(){
   const clean = s => String(s||'').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim();
-  return clean('Invoice ' + (state.inv.no||'') + (state.client.brand?' - '+state.client.brand:'') + (state.paid?' (LUNAS)':'')) + '.pdf';
+  return clean('Invoice ' + (state.inv.no||'') + (state.client.brand?' - '+state.client.brand:'') + ({paid:' (LUNAS)', dp:' (Pelunasan)', unpaid: state.payMode==='dp'?' (DP)':''})[payInfo(totals()).status]) + '.pdf';
 }
 
 pdfBtns.forEach(b=>b.addEventListener('click', async ()=>{
@@ -964,9 +1399,9 @@ function recFrom(s){
   const st = JSON.parse(JSON.stringify(s));
   if(st.creator) st.creator.logo = '';
   delete st.sample;
-  const T = totals();
+  const T = totals(), I = payInfo(T);
   return {id:s.id, no:s.inv.no||'', brand:s.client.brand||'', campaign:s.inv.campaign||'', total:T.total,
-    paid:!!s.paid, paidDate:s.paidDate||'', issued:s.inv.issued||'', due:s.inv.due||'',
+    paid:!!s.paid, dpPaid:I.status==='dp', dp:I.dp, paidDate:s.paidDate||'', issued:s.inv.issued||'', due:s.inv.due||'',
     sentAt:s.sentAt||0, sentTo:s.sentTo||'', updatedAt:Date.now(), state:st};
 }
 function localAll(){ try{ return JSON.parse(localStorage.getItem(HKEY)||'{}') || {}; }catch(e){ return {}; } }
@@ -998,16 +1433,16 @@ function setHist(items){
 function setHistNote(t){ document.getElementById('histNote').textContent = t; }
 
 function renderHistory(){
-  const sum = histItems.reduce((a,r)=>{ a.all += r.total||0; if(r.paid) a.paid += r.total||0; else a.open += r.total||0; return a; }, {all:0, paid:0, open:0});
+  const sum = histItems.reduce((a,r)=>{ const got = r.paid ? (r.total||0) : r.dpPaid ? (r.dp||0) : 0; a.all += r.total||0; a.paid += got; a.open += (r.total||0) - got; return a; }, {all:0, paid:0, open:0});
   document.getElementById('histStats').innerHTML =
     `<div class="hstat"><span>Total ditagih</span><b>${rp(sum.all)}</b></div>
-     <div class="hstat"><span>Sudah lunas</span><b>${rp(sum.paid)}</b></div>
+     <div class="hstat"><span>Sudah diterima</span><b>${rp(sum.paid)}</b></div>
      <div class="hstat"><span>Belum dibayar</span><b>${rp(sum.open)}</b></div>`;
   const box = document.getElementById('histList');
   if(!histItems.length){ box.innerHTML = '<p class="hint">Belum ada invoice tersimpan. Setiap invoice yang kamu isi (bukan data contoh) otomatis masuk ke sini.</p>'; return; }
   box.innerHTML = histItems.map(r=>{
     const late = !r.paid && r.due && r.due < today;
-    const st = r.paid ? '<span class="st ok">Lunas</span>' : late ? '<span class="st late">Lewat tempo</span>' : '<span class="st wait">Belum lunas</span>';
+    const st = r.paid ? '<span class="st ok">Lunas</span>' : r.dpPaid ? '<span class="st dp">DP diterima</span>' : late ? '<span class="st late">Lewat tempo</span>' : '<span class="st wait">Belum lunas</span>';
     return `<div class="hrow${r.id===state.id?' current':''}" data-id="${esc(r.id)}">
       <div class="hmain"><b>${esc(r.brand||'Tanpa brand')}</b><span>${esc(r.no)}${r.campaign?' · '+esc(r.campaign):''}${r.id===state.id?' · sedang dibuka':''}</span></div>
       <div class="hdate">${esc(fmtShort(r.issued))}</div>
@@ -1026,7 +1461,7 @@ document.getElementById('histList').addEventListener('click', e=>{
     if(!state.sample){ clearTimeout(hT); saveHistoryNow(); }
     const logo = state.creator.logo;
     state = Object.assign(blank(null), JSON.parse(JSON.stringify(rec.state)), {id:rec.id, sample:false});
-    state.creator.logo = logo;
+    state.creator.logo = logo; upgrade(state);
     fillForm(); renderSheet(); save();
     toggle(histPanel, false); window.scrollTo({top:0, behavior:'smooth'});
     toast('Invoice '+(rec.no||'')+' dibuka.');
